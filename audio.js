@@ -1,1 +1,33 @@
-(()=>{'use strict';const $=s=>document.querySelector(s);const start=$('#start'),stop=$('#stop'),vol=$('#volume'),pct=$('#pct'),clock=$('#clock'),progress=$('#progress'),status=$('#status');if(!start)return;const modes={water:{duration:15,kind:'sine',freq:[160,185,170,195]},dust:{duration:10,kind:'sine',freq:[255,285,310,270]},test:{duration:5,kind:'sine',freq:[300,400,500,400]}};const chosen=()=>modes[$('input[name=mode]:checked').value];let ctx=null,run=null,pending=false,request=0;const gain=v=>Math.min(.2,Math.max(0,Number(v)/100*.2));function idle(){const n=chosen().duration;clock.textContent='0:'+('0'+n).slice(-2);progress.max=n;progress.value=0}function finish(message){request++;pending=false;let p=run;run=null;if(p){cancelAnimationFrame(p.raf);const t=ctx.currentTime;try{p.volume.gain.cancelScheduledValues(t);p.volume.gain.setTargetAtTime(0,t,.009);p.osc.stop(t+.055)}catch{try{p.osc.disconnect()}catch{}}}start.disabled=false;stop.disabled=true;idle();status.textContent=message}function frame(){const r=run;if(!r)return;const elapsed=ctx.currentTime-r.start,time=Math.max(0,Math.ceil(r.duration-elapsed));clock.textContent='0:'+('0'+time).slice(-2);progress.value=Math.min(elapsed,r.duration);if(elapsed>=r.duration){finish('Finished. Listen to a short clip to check.');return}r.raf=requestAnimationFrame(frame)}start.addEventListener('click',async()=>{if(run||pending)return;const seq=++request;pending=true;start.disabled=true;stop.disabled=false;const m=chosen();try{const A=window.AudioContext||window.webkitAudioContext;if(!A)throw Error();ctx=ctx||new A();await ctx.resume();if(seq!==request)return;const t=ctx.currentTime,o=ctx.createOscillator(),shape=ctx.createGain(),level=ctx.createGain();o.type=m.kind;level.gain.setValueAtTime(gain(vol.value),t);o.connect(shape).connect(level).connect(ctx.destination);shape.gain.setValueAtTime(0,t);for(let i=0;i<m.duration;i++){const a=t+i;shape.gain.setValueAtTime(0,a);shape.gain.linearRampToValueAtTime(.75,a+.075);shape.gain.setValueAtTime(.75,a+.55);shape.gain.linearRampToValueAtTime(0,a+.70);o.frequency.setValueAtTime(m.freq[i%m.freq.length],a)}run={osc:o,volume:level,start:t,duration:m.duration,raf:0};o.onended=()=>{o.disconnect();shape.disconnect();level.disconnect();if(run?.osc===o)finish('Finished. Listen to a short clip to check.')};o.start(t);o.stop(t+m.duration);pending=false;status.textContent='Playing tone';frame()}catch{if(seq===request)finish('Audio could not start. Check your browser and sound output.')}});stop.addEventListener('click',()=>finish('Stopped'));vol.addEventListener('input',()=>{pct.textContent=vol.value+'%';if(run){run.volume.gain.setTargetAtTime(gain(vol.value),ctx.currentTime,.02)}});document.querySelectorAll('input[name=mode]').forEach(i=>i.addEventListener('change',()=>finish('Ready')));document.addEventListener('visibilitychange',()=>{if(document.hidden&&(run||pending))finish('Stopped when you left this tab')});addEventListener('pagehide',()=>{if(run||pending)finish('Stopped')});idle()})();
+(()=>{'use strict';
+const $=s=>document.querySelector(s),start=$('#start'),stop=$('#stop'),vol=$('#volume'),pct=$('#pct'),clock=$('#clock'),progress=$('#progress'),status=$('#status'),help=$('#mode-help');
+if(!start)return;
+const modes={
+ water:{label:'Play water tone',duration:15,freq:[160,190,175,215],pulse:true,help:'A low, pulsing tone for a speaker that sounds muffled after a small splash.'},
+ dust:{label:'Play comparison tone',duration:10,freq:[260,340,420,320],pulse:true,help:'Compare the sound at different pitches. This does not remove packed dust.'},
+ test:{label:'Play speaker test',duration:5,freq:[330,495,660,495,330],pulse:false,help:'Five short notes make it easier to spot crackle or a missing pitch.'}};
+const current=()=>modes[$('input[name=mode]:checked')?.value]||modes.test;
+const level=v=>Math.min(.2,Math.max(0,Number(v)/100*.2));
+const fmt=n=>'0:'+String(n).padStart(2,'0');
+let ctx,run=null,waiting=false,serial=0;
+function resetDisplay(){const m=current();clock.textContent=fmt(m.duration);progress.max=m.duration;progress.value=0;start.textContent=m.label;if(help)help.textContent=m.help}
+function finish(message,complete=false){serial++;waiting=false;const p=run;run=null;if(p){cancelAnimationFrame(p.raf);if(!complete){const now=ctx.currentTime;try{p.g.gain.cancelScheduledValues(now);p.g.gain.setTargetAtTime(0,now,.008);p.osc.stop(now+.045)}catch{try{p.osc.disconnect()}catch{}}}}
+ start.disabled=false;stop.disabled=true;resetDisplay();if(complete){clock.textContent='0:00';progress.value=progress.max}status.textContent=message}
+function frame(){const p=run;if(!p)return;const elapsed=Math.max(0,ctx.currentTime-p.t);progress.value=Math.min(p.m.duration,elapsed);clock.textContent=fmt(Math.max(0,Math.ceil(p.m.duration-elapsed)));if(elapsed>=p.m.duration){finish('Done. Play a familiar clip and compare.',true);return}p.raf=requestAnimationFrame(frame)}
+start.addEventListener('click',async()=>{
+ if(run||waiting)return;const s=++serial,m=current();waiting=true;start.disabled=true;stop.disabled=false;progress.value=0;clock.textContent=fmt(m.duration);status.textContent='Starting audio…';
+ try{const A=window.AudioContext||window.webkitAudioContext;if(!A)throw Error();if(!ctx||ctx.state==='closed')ctx=new A();await ctx.resume();if(s!==serial)return;if(ctx.state!=='running')throw Error();
+   const t=ctx.currentTime+.025,o=ctx.createOscillator(),shape=ctx.createGain(),g=ctx.createGain();
+   o.type='sine';g.gain.setValueAtTime(level(vol.value),t);o.connect(shape).connect(g).connect(ctx.destination);
+   for(let i=0;i<m.duration;i++){const a=t+i,f=m.freq[i%m.freq.length];shape.gain.setValueAtTime(0,a);shape.gain.linearRampToValueAtTime(.73,a+.075);shape.gain.setValueAtTime(.73,a+.44);shape.gain.linearRampToValueAtTime(0,a+.69);o.frequency.setValueAtTime(f,a);if(m.pulse)o.frequency.linearRampToValueAtTime(f+14,a+.60)}
+   run={osc:o,g,t,m,raf:0};o.onended=()=>{try{o.disconnect();shape.disconnect();g.disconnect()}catch{}if(run?.osc===o)finish('Done. Play a familiar clip and compare.',true)};
+   o.start(t);o.stop(t+m.duration);waiting=false;status.textContent='Playing tone';frame();
+ }catch{if(s===serial)finish('Audio didn’t start. Check your browser or sound output.')}
+});
+stop.addEventListener('click',()=>finish('Stopped'));
+vol.addEventListener('input',()=>{pct.textContent=vol.value+'%';if(run){const t=ctx.currentTime;run.g.gain.setTargetAtTime(level(vol.value),t,.02)}});
+document.querySelectorAll('input[name=mode]').forEach(el=>el.addEventListener('change',()=>finish('Ready')));
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&(run||waiting))finish('Stopped')});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&(run||waiting))finish('Stopped when you left this tab')});
+addEventListener('pagehide',()=>{if(run||waiting)finish('Stopped')});
+resetDisplay();
+})();

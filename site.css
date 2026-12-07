@@ -100,3 +100,16 @@ a:focus-visible,button:focus-visible,input:focus-visible,.modes input:focus-visi
   #tool .modes span{font-size:.73rem;padding:4px}
   #tool .actions button{font-size:.87rem;min-height:47px}
 }
+
+/* Light player dashboard with a playback indicator, not a microphone meter. */
+#tool.panel{border-color:#dcd0f2;background:linear-gradient(155deg,#f8f3ff 0%,#fff 38%);box-shadow:0 15px 48px #4e288522}
+#tool .screen{grid-template-columns:auto minmax(0,1fr) auto auto;background:linear-gradient(110deg,#eae0fd,#f9f5ff);border-color:#e1d0f8}
+.meter-wave{display:flex;align-items:center;justify-content:center;gap:3px;width:53px;height:34px}
+.meter-wave i{display:block;width:4px;height:55%;background:#7751b5;border-radius:4px;transform:scaleY(.62);opacity:.72}
+.meter-wave i:nth-child(2n){height:86%}.meter-wave i:nth-child(3){height:100%}
+.is-playing .meter-wave i{background:#5e2eb3;opacity:1;animation:speaker-meter .85s ease-in-out infinite alternate}
+.is-playing .meter-wave i:nth-child(2n){animation-delay:-.32s}.is-playing .meter-wave i:nth-child(3n){animation-delay:-.57s}
+@keyframes speaker-meter{from{transform:scaleY(.48)}to{transform:scaleY(1)}}
+#tool .level-card{border-color:#dfd1f4;background:#fff}#tool .note{line-height:1.45}
+@media(max-width:470px){.meter-wave{display:none}#tool .screen{grid-template-columns:auto minmax(0,1fr) auto}}
+@media(prefers-reduced-motion:reduce){.is-playing .meter-wave i{animation:none;transform:scaleY(.9)}}

@@ -56,3 +56,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,.modes input:focus-visi
   .article{padding-top:24px}
 }
 @media(max-width:620px){.article-body{grid-template-columns:minmax(0,1fr)}.page-credit{gap:3px 10px;font-size:.76rem}}
+.tool-option{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-3px 0 12px;font-size:.87rem}
+.tool-option[hidden]{display:none}
+.tool-option label{font-weight:750}
+.tool-option select{max-width:65%;font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:9px;padding:5px 8px;min-height:36px}
+.tool-option select:focus-visible{outline:3px solid var(--focus);outline-offset:2px}

@@ -6,7 +6,7 @@ const modes={
  dust:{label:'Play comparison tone',duration:10,freq:[260,340,420,320],pulse:true,help:'Compare the sound at different pitches. This does not remove packed dust.'},
  test:{label:'Play speaker test',duration:5,freq:[330,495,660,495,330],pulse:false,help:'Five short notes make it easier to spot crackle or a missing pitch.'}};
 const current=()=>{
- const key=$('input[name=mode]:checked')?.value||'test',m=modes[key]||modes.test;
+ const key=$('#tool').dataset.toolMode||'test',m=modes[key]||modes.test;
  const single={low:260,mid:340,high:420}[pitch?.value];
  const side=key==='test'?({left:-1,right:1}[channel?.value]??0):0;
  return {...m,key,side,freq:key==='dust'&&single?[single]:m.freq,pulse:key==='dust'&&single?false:m.pulse};
@@ -33,7 +33,6 @@ start.addEventListener('click',async()=>{
 stop.addEventListener('click',()=>finish('Stopped'));
 [pitch,channel].forEach(el=>el?.addEventListener('change',()=>finish('Ready')));
 vol.addEventListener('input',()=>{pct.textContent=vol.value+'%';if(run){const t=ctx.currentTime;run.g.gain.setTargetAtTime(level(vol.value),t,.02)}});
-document.querySelectorAll('input[name=mode]').forEach(el=>el.addEventListener('change',()=>finish('Ready')));
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&(run||waiting))finish('Stopped')});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&(run||waiting))finish('Stopped when you left this tab')});
 addEventListener('pagehide',()=>{if(run||waiting)finish('Stopped')});

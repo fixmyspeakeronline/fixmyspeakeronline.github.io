@@ -61,3 +61,42 @@ a:focus-visible,button:focus-visible,input:focus-visible,.modes input:focus-visi
 .tool-option label{font-weight:750}
 .tool-option select{max-width:65%;font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:9px;padding:5px 8px;min-height:36px}
 .tool-option select:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+
+/* The player is the main action; keep the whole surface light. */
+@media(min-width:791px){
+  .hero{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:26px}
+  .hero-card{align-self:stretch}
+}
+#tool.panel{position:relative;padding:clamp(17px,3.25vw,34px);border-radius:27px;border-color:#e6daf7;box-shadow:0 16px 40px #42206413}
+#tool h2{margin:0 0 17px;font-size:clamp(1.42rem,2.55vw,2rem);letter-spacing:-.043em}
+#tool .screen{min-height:88px;padding:15px;margin:0 0 18px;gap:12px;border:1px solid #e8dbfa;border-radius:19px;background:linear-gradient(125deg,#f6efff,#fcfaff)}
+#tool .wave{width:50px;height:50px;border:1px solid #e4d6f4;border-radius:15px;background:#fff;padding:5px}
+#tool .state{min-width:0;font-size:1rem;font-weight:800}
+#tool .clock{font-size:clamp(1.16rem,3.5vw,1.7rem);font-weight:800;letter-spacing:-.07em;border-radius:12px;background:#fff;border:1px solid #e8dcf9;padding:5px 10px}
+#tool legend,#tool .volume-label{font-size:.86rem;letter-spacing:0}
+#tool fieldset{margin-bottom:13px}
+#tool .modes{padding:4px;gap:4px;background:#f7f3fd;border:1px solid #eae1f5;border-radius:15px}
+#tool .modes span{min-height:43px;padding:6px;font-size:.81rem;border-color:transparent;background:transparent}
+#tool .modes input:checked+span{background:#fff;border-color:#dbc8f3;color:#5427a3;box-shadow:0 2px 5px #3c205b15}
+#tool .tool-option{padding:6px 10px;margin:0 0 10px;border:1px solid #ece3f6;border-radius:12px}
+#tool .level-card{padding:8px 12px 3px;background:#fcfaff;border:1px solid #ece3f6;border-radius:13px;margin:0 0 12px}
+#tool .volume{align-items:center}
+#tool .volume-label{margin:0}
+#tool output{display:inline-flex;align-items:center;justify-content:center;min-width:48px;padding:2px 6px;border-radius:7px;background:#f0e6ff;font-size:.82rem}
+#tool input[type=range]{display:block;margin:2px 0 0}
+#tool progress{height:5px;margin-bottom:12px}
+#tool .actions{grid-template-columns:minmax(0,2fr) minmax(82px,1fr);gap:9px}
+#tool .actions button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:13px;font-size:.96rem}
+#tool .primary:not(:disabled){box-shadow:0 4px 10px #6b39c630}
+#tool .actions button::before{content:"";display:block;flex:none}
+#tool #start::before{border-left:9px solid currentColor;border-top:5px solid transparent;border-bottom:5px solid transparent}
+#tool #stop::before{width:9px;height:9px;border-radius:2px;background:currentColor}
+@media(max-width:410px){
+  #tool.panel{padding:14px;border-radius:21px}
+  #tool .screen{gap:7px;min-height:70px;padding:9px;margin-bottom:13px}
+  #tool .wave{width:39px;height:39px;border-radius:11px;padding:3px}
+  #tool .state{font-size:.9rem}
+  #tool .clock{padding:3px 6px}
+  #tool .modes span{font-size:.73rem;padding:4px}
+  #tool .actions button{font-size:.87rem;min-height:47px}
+}

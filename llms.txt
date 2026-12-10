@@ -1,0 +1,17 @@
+# Fix My Speaker Online
+Free browser tools and plain guides for phone speaker problems. No account, no download, no microphone access.
+
+## Tools
+- Water eject sound (15 s tone): https://fixmyspeakeronline.github.io/
+- Speaker test (left, right, both): https://fixmyspeakeronline.github.io/speaker-test/
+- Tone test (low, mid, high pitch): https://fixmyspeakeronline.github.io/speaker-tone-test/
+
+## Guides
+- Speaker Guides index: https://fixmyspeakeronline.github.io/blog/
+- How to get water out of a phone speaker: https://fixmyspeakeronline.github.io/blog/get-water-out-of-phone-speaker/
+- Phone speaker sounds muffled, how to fix it: https://fixmyspeakeronline.github.io/blog/phone-speaker-muffled/
+- Phone speaker crackling or buzzing: https://fixmyspeakeronline.github.io/blog/phone-speaker-crackling/
+
+## Notes
+- A tone can move loose dust or drops on the speaker mesh. It cannot dry the inside of a phone or repair a damaged speaker.
+- These pages are general advice. Follow your phone maker's instructions for liquid alerts and repairs.

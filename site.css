@@ -4,3 +4,5 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen-Sans,
 h1,h2,h3,h4,h5,h6{font-family:Poppins,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-weight:700}
 .test .tool-review{margin:-18px 0 18px}.test #tool .note{margin:0 0 8px}.test #tool .actions{margin-bottom:12px}.test #tool .tool-tabs{margin:10px 0 0}.test #tool .tool-option select{min-height:44px}
 @media(max-width:790px){.test .hero{padding:12px 0;gap:10px}.test .hero-card{padding:14px 16px}.test .hero-card h1{margin-bottom:5px}.test .hero-card .desc{margin:0;max-width:48ch}.test #tool h2{margin-bottom:8px}.test #tool .screen{margin-bottom:8px}.test .tool-review{margin:4px 0 14px}}
+.shot{margin:22px 0}.shot img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:16px;background:#fff}.shot figcaption{margin-top:7px;font-size:.86rem;color:#5b5470;line-height:1.45}.shot.wide{max-width:640px}
+.shot.phone{max-width:430px;margin-left:auto;margin-right:auto}

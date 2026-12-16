@@ -45,22 +45,22 @@ body>header,body>main,body>footer,body>header *,body>main *,body>footer *{border
 body>main .tool-screenshot img{border-color:var(--line)!important}
 body>header,body>footer,.hero-card,.article-hero,.article-card,.guide .section,#tool.panel{box-shadow:0 2px 8px #0f172a0a}
 
-/* Large, comfortable reading type; keep navigation and controls usable. */
-main{font-size:clamp(22px,2.15vw,36px);line-height:1.45}
-main h1{font-size:clamp(2.15rem,3.7vw,3.75rem);line-height:1.12}
-main h2,.guide h2,.article h2{font-size:clamp(1.8rem,3vw,2.9rem);line-height:1.16}
-main h3,.quick-card h3{font-size:clamp(1.38rem,2vw,2rem);line-height:1.22}
-main .desc{font-size:clamp(20px,1.65vw,28px);line-height:1.45;max-width:none}
-.guide table{font-size:clamp(18px,1.4vw,24px);line-height:1.4}
-.guide caption{font-size:1em}
-.quick-card p{font-size:clamp(18px,1.4vw,24px);line-height:1.45}
-.quick-action,.page-credit,.page-credit a,.chips span,.shot figcaption,.tool-screenshot figcaption{font-size:clamp(14px,1.1vw,18px)!important;line-height:1.5}
-#tool h2{font-size:clamp(1.65rem,2.5vw,2.5rem)}
-#tool .state,#tool .actions button,#tool .tool-option,#tool .volume-label,#tool .tool-tabs a{font-size:clamp(15px,1.15vw,19px)}
-#tool .mode-help,#tool .note,#tool .substate,#tool output{font-size:clamp(14px,1.05vw,17px)}
-body>header .links a,body>footer .links a,.mark,.foot{font-size:clamp(14px,1vw,16px)}
-@media(max-width:790px){main{font-size:22px}.guide table{font-size:17px}.test .hero-card h1{font-size:2.1rem}main h1{font-size:2.2rem}main h2,.guide h2,.article h2{font-size:1.7rem}main h3,.quick-card h3{font-size:1.35rem}#tool h2{font-size:1.55rem}}
-
+/* Slightly larger, readable typography without oversized text. */
+body{font-size:20px;line-height:1.6}
+main h1{font-size:clamp(1.975rem,3.65vw,2.775rem)}
+main h2{font-size:clamp(1.825rem,3.15vw,2.525rem)}
+.guide h2{font-size:clamp(1.575rem,3.35vw,2.125rem)}
+.article h2{font-size:1.675rem}
+main h3{font-size:1.275rem}
+main .desc{font-size:1.255rem}
+.guide table{font-size:1.025rem}
+.quick-card h3{font-size:1.125rem}.quick-card p{font-size:1rem}
+.page-credit{font-size:.915rem}.quick-action,.chips span{font-size:.925rem}
+body>header .links a,body>footer .links a,.foot{font-size:1rem}
+@media(max-width:790px){main .desc{font-size:1.125rem}.page-credit{font-size:.85rem}body>header .links a,body>footer .links a,.foot{font-size:.9rem}}
+/* Keep tables readable and contained on narrow displays. */
+.table-wrap{display:block;width:100%;max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain;-webkit-overflow-scrolling:touch}
+@media(max-width:620px){.guide .table-wrap{position:relative}.guide .table-wrap table{min-width:460px;width:100%;table-layout:auto;font-size:16px;line-height:1.45}.guide .table-wrap table:has(tr>:nth-child(3)){min-width:620px}.guide .table-wrap th,.guide .table-wrap td{padding:10px;overflow-wrap:normal;word-break:normal;vertical-align:top}.guide .table-wrap caption{font-size:16px;white-space:normal}.guide .table-wrap:before{content:"Swipe horizontally to see all columns";display:block;position:sticky;left:0;width:max-content;max-width:100%;padding:8px 10px;font-size:13px;color:var(--muted);background:var(--card);border-bottom:1px solid var(--line)}}
 /* Stronger speaker-tool hierarchy and a bold brand wordmark. */
 body>header .mark{font-family:Poppins,system-ui,sans-serif;font-size:20px;line-height:1.2;letter-spacing:-.035em;gap:10px;color:var(--ink)}
 body>header .mark img{width:44px;height:44px;flex:0 0 44px}

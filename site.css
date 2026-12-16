@@ -15,3 +15,20 @@ body>header>.nav.wrap,body>footer>.foot.wrap{width:100%;padding:14px 20px;min-he
 body>header .links,body>footer .links{min-width:0;justify-content:flex-start;column-gap:16px;row-gap:8px}
 @media(max-width:790px){body>header,body>footer{border-radius:18px}body>header{margin-top:12px}body>footer{margin-top:28px;margin-bottom:12px}body>header>.nav.wrap,body>footer>.foot.wrap{padding:12px 15px;min-height:0;gap:10px}body>header .links,body>footer .links{column-gap:12px;row-gap:8px}}
 @media(max-width:370px){body>header,body>footer{width:calc(100% - 22px)}body>header>.nav.wrap,body>footer>.foot.wrap{padding:11px 12px}}
+
+/* Consistent, compact rhythm between all site cards. */
+:root{--site-gap:16px;--card-padding:24px}
+body>header{margin-top:var(--site-gap)}
+body>main.wrap{margin-top:var(--site-gap)}
+body>footer{margin-top:var(--site-gap);margin-bottom:var(--site-gap)}
+.hero,.test .hero{padding:0;margin:0 0 var(--site-gap);gap:var(--site-gap)}
+.notice,.test .notice,.test .tool-review{margin:0 0 var(--site-gap)}
+.guide,.guide-content,.article-body{gap:var(--site-gap)}
+.article{padding:0}
+.article-body{margin-top:var(--site-gap)}
+.article>.guide{margin-top:var(--site-gap)!important}
+.hero-card,.article-hero,.article-card,.guide .section,#tool.panel{padding:var(--card-padding)}
+.guide .section>:first-child,.article-card>:first-child{margin-top:0}
+.guide .section>:last-child,.article-card>:last-child{margin-bottom:0}
+@media(max-width:790px){:root{--site-gap:12px;--card-padding:18px}.test .hero-card{padding:var(--card-padding)}}
+@media(max-width:410px){:root{--card-padding:14px}#tool.panel{padding:var(--card-padding)}}

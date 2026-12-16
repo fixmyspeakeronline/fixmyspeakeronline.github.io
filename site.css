@@ -6,3 +6,12 @@ h1,h2,h3,h4,h5,h6{font-family:Poppins,-apple-system,BlinkMacSystemFont,"Segoe UI
 @media(max-width:790px){.test .hero{padding:12px 0;gap:10px}.test .hero-card{padding:14px 16px}.test .hero-card h1{margin-bottom:5px}.test .hero-card .desc{margin:0;max-width:48ch}.test #tool h2{margin-bottom:8px}.test #tool .screen{margin-bottom:8px}.test .tool-review{margin:4px 0 14px}}
 .shot{margin:22px 0}.shot img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:16px;background:#fff}.shot figcaption{margin-top:7px;font-size:.86rem;color:#5b5470;line-height:1.45}.shot.wide{max-width:640px}
 .shot.phone{max-width:430px;margin-left:auto;margin-right:auto}
+
+/* Boxed site navigation and footer, aligned with the main content cards. */
+body>header,body>footer{width:min(1080px,calc(100% - 32px));margin-inline:auto;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 6px 22px #3e245a0a}
+body>header{margin-top:16px}
+body>footer{margin-top:46px;margin-bottom:16px;padding:0}
+body>header>.nav.wrap,body>footer>.foot.wrap{width:100%;padding:14px 20px;min-height:70px}
+body>header .links,body>footer .links{min-width:0;justify-content:flex-start;column-gap:16px;row-gap:8px}
+@media(max-width:790px){body>header,body>footer{border-radius:18px}body>header{margin-top:12px}body>footer{margin-top:28px;margin-bottom:12px}body>header>.nav.wrap,body>footer>.foot.wrap{padding:12px 15px;min-height:0;gap:10px}body>header .links,body>footer .links{column-gap:12px;row-gap:8px}}
+@media(max-width:370px){body>header,body>footer{width:calc(100% - 22px)}body>header>.nav.wrap,body>footer>.foot.wrap{padding:11px 12px}}

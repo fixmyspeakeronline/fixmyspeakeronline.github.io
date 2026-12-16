@@ -12,6 +12,10 @@ Free browser tools and plain guides for phone speaker problems. No account, no d
 - Phone speaker sounds muffled, how to fix it: https://fixmyspeakeronline.github.io/blog/phone-speaker-muffled/
 - Phone speaker crackling or buzzing: https://fixmyspeakeronline.github.io/blog/phone-speaker-crackling/
 
+- Phone speaker not working: https://fixmyspeakeronline.github.io/blog/phone-speaker-not-working/
+- iPhone speaker not working: https://fixmyspeakeronline.github.io/blog/iphone-speaker-not-working/
+- Phone speaker volume too low: https://fixmyspeakeronline.github.io/blog/phone-speaker-volume-low/
+
 ## Notes
 - A tone can move loose dust or drops on the speaker mesh. It cannot dry the inside of a phone or repair a damaged speaker.
 - These pages are general advice. Follow your phone maker's instructions for liquid alerts and repairs.

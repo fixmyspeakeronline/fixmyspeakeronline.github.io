@@ -44,3 +44,41 @@ body>header,body>main,body>footer,body>header *,body>main *,body>footer *{border
 /* Neutral white cards and sky-blue interface accents. */
 body>main .tool-screenshot img{border-color:var(--line)!important}
 body>header,body>footer,.hero-card,.article-hero,.article-card,.guide .section,#tool.panel{box-shadow:0 2px 8px #0f172a0a}
+
+/* Large, comfortable reading type; keep navigation and controls usable. */
+main{font-size:clamp(22px,2.15vw,36px);line-height:1.45}
+main h1{font-size:clamp(2.15rem,3.7vw,3.75rem);line-height:1.12}
+main h2,.guide h2,.article h2{font-size:clamp(1.8rem,3vw,2.9rem);line-height:1.16}
+main h3,.quick-card h3{font-size:clamp(1.38rem,2vw,2rem);line-height:1.22}
+main .desc{font-size:clamp(20px,1.65vw,28px);line-height:1.45;max-width:none}
+.guide table{font-size:clamp(18px,1.4vw,24px);line-height:1.4}
+.guide caption{font-size:1em}
+.quick-card p{font-size:clamp(18px,1.4vw,24px);line-height:1.45}
+.quick-action,.page-credit,.page-credit a,.chips span,.shot figcaption,.tool-screenshot figcaption{font-size:clamp(14px,1.1vw,18px)!important;line-height:1.5}
+#tool h2{font-size:clamp(1.65rem,2.5vw,2.5rem)}
+#tool .state,#tool .actions button,#tool .tool-option,#tool .volume-label,#tool .tool-tabs a{font-size:clamp(15px,1.15vw,19px)}
+#tool .mode-help,#tool .note,#tool .substate,#tool output{font-size:clamp(14px,1.05vw,17px)}
+body>header .links a,body>footer .links a,.mark,.foot{font-size:clamp(14px,1vw,16px)}
+@media(max-width:790px){main{font-size:22px}.guide table{font-size:17px}.test .hero-card h1{font-size:2.1rem}main h1{font-size:2.2rem}main h2,.guide h2,.article h2{font-size:1.7rem}main h3,.quick-card h3{font-size:1.35rem}#tool h2{font-size:1.55rem}}
+
+/* Stronger speaker-tool hierarchy and a bold brand wordmark. */
+body>header .mark{font-family:Poppins,system-ui,sans-serif;font-size:20px;line-height:1.2;letter-spacing:-.035em;gap:10px;color:var(--ink)}
+body>header .mark img{width:44px;height:44px;flex:0 0 44px}
+@media(min-width:791px){.hero{grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr)}}
+#tool.panel{border:2px solid #7dd3fc;border-top:5px solid #0284c7;background:#fff;box-shadow:0 5px 18px #0369a114;padding:clamp(18px,2.5vw,30px)}
+#tool h2{font-size:clamp(1.7rem,2.7vw,2.65rem);margin-bottom:16px}
+#tool .screen{background:#e0f2fe;border-color:#bae6fd;min-height:96px}
+#tool .state{font-size:clamp(17px,1.3vw,22px)}
+#tool .clock{font-size:clamp(24px,2vw,34px);color:#075985}
+#tool .tool-tabs a{min-height:48px;font-weight:750}
+#tool .tool-tabs a[aria-current=page]{background:#0369a1;color:#fff;border-color:#0369a1;box-shadow:none}
+#tool .actions{grid-template-columns:minmax(0,2.6fr) minmax(100px,1fr);gap:10px}
+#tool .actions button{min-height:66px;font-size:clamp(17px,1.4vw,23px)}
+#tool .primary:not(:disabled){background:#0369a1;color:#fff;border-color:#0369a1;box-shadow:none}
+#tool .primary:not(:disabled):hover{background:#075985}
+#tool #stop{background:#f0f9ff;color:#075985;border-color:#bae6fd}
+#tool .level-card{background:#f8fafc;border-color:#dbe3eb;padding:12px 14px 5px}
+#tool input[type=range]{height:34px;accent-color:#0284c7}
+#tool progress{height:7px;accent-color:#0284c7}
+@media(max-width:790px){body>header .mark{font-size:18px}body>header .mark img{width:37px;height:37px;flex-basis:37px}#tool.panel{padding:18px}#tool h2{font-size:1.65rem}#tool .screen{min-height:84px}#tool .actions button{min-height:58px}}
+@media(max-width:410px){#tool.panel{padding:14px}#tool .actions{grid-template-columns:minmax(0,2fr) minmax(74px,1fr)}#tool .actions button{font-size:16px}#tool .tool-tabs a{font-size:13px;min-height:43px}#tool .screen{gap:6px}#tool .clock{font-size:23px}}

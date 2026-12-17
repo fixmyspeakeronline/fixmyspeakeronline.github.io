@@ -82,3 +82,11 @@ body>header .mark img{width:44px;height:44px;flex:0 0 44px}
 #tool progress{height:7px;accent-color:#0284c7}
 @media(max-width:790px){body>header .mark{font-size:18px}body>header .mark img{width:37px;height:37px;flex-basis:37px}#tool.panel{padding:18px}#tool h2{font-size:1.65rem}#tool .screen{min-height:84px}#tool .actions button{min-height:58px}}
 @media(max-width:410px){#tool.panel{padding:14px}#tool .actions{grid-template-columns:minmax(0,2fr) minmax(74px,1fr)}#tool .actions button{font-size:16px}#tool .tool-tabs a{font-size:13px;min-height:43px}#tool .screen{gap:6px}#tool .clock{font-size:23px}}
+
+/* Slim sky-blue utility navigation above the primary header. */
+.utility-bar{width:min(1080px,calc(100% - 32px));margin:0 auto;background:#0284c7;color:#fff}
+.utility-links{min-height:30px;display:flex;justify-content:flex-end;align-items:center;gap:0;padding:0 12px}
+.utility-links a{display:inline-flex;align-items:center;min-height:30px;padding:0 12px;color:#fff!important;font-size:12px!important;font-weight:650;text-decoration:none;border-left:1px solid #ffffff45}
+.utility-links a:last-child{border-right:1px solid #ffffff45}
+.utility-links a:hover,.utility-links a:focus-visible{background:#0369a1;color:#fff!important;text-decoration:underline}
+@media(max-width:600px){.utility-bar{width:calc(100% - 22px)}.utility-links{justify-content:center;flex-wrap:wrap;padding:2px 6px}.utility-links a{min-height:28px;padding:0 8px;font-size:11px!important}}
